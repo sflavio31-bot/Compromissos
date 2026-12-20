@@ -253,7 +253,7 @@ const linkGoogle = (it, cls) => h('a', { class: cls || 'btn', href: gcalUrl(it),
 
 /* Google (cada pessoa entra com a própria conta): o Drive guarda os dados e a Agenda recebe os eventos.
    Requer o app hospedado em https e um ID de cliente OAuth (Google Cloud). */
-const GOOGLE_CLIENT_ID = ''; // cole aqui o ID de cliente (ou deixe vazio e cole na aba Google)
+const GOOGLE_CLIENT_ID = '222020255172-pou922hfj35a7stlr6svg3kuhpuct1ua.apps.googleusercontent.com'; // cole aqui o ID de cliente (ou deixe vazio e cole na aba Google)
 const ESCOPO_DRIVE = 'https://www.googleapis.com/auth/drive.appdata';
 const ESCOPO_AGENDA = 'https://www.googleapis.com/auth/calendar.events';
 const GC = { cfg: { clientId: '', auto: true }, token: null, exp: 0, drive: false, agenda: false, eventos: [] };
