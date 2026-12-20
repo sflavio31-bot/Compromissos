@@ -1,0 +1,100 @@
+REGISTRO DE LIGAÇÕES - APP (PWA)
+================================
+
+Arquivos desta pasta (mantenha todos juntos):
+  index.html            o aplicativo
+  sw.js                 permite abrir o app sem internet
+  manifest.webmanifest  dados de instalação (nome, ícone)
+  icon-192.png / icon-512.png   ícones
+
+O app funciona sozinho, sem nenhuma configuração, mas só guarda os dados no
+aparelho. Para usar no celular e no computador com os mesmos dados (Google
+Drive) e criar eventos na Google Agenda, siga os passos abaixo. Faça no
+computador; é mais fácil.
+
+
+PASSO 1 - HOSPEDAR A PASTA (precisa de um endereço https)
+---------------------------------------------------------
+Opção A - Netlify (a mais simples)
+  1. Crie uma conta gratuita em app.netlify.com
+  2. Abra app.netlify.com/drop e arraste esta pasta inteira.
+  3. Anote o endereço gerado, por exemplo https://meuapp.netlify.app
+
+Opção B - GitHub Pages
+  1. Crie um repositório público no GitHub e envie os arquivos desta pasta.
+  2. Em Settings > Pages, escolha a branch principal e salve.
+  3. Anote o endereço, por exemplo https://seunome.github.io/ligacoes
+
+Importante: use sempre o mesmo endereço. Se mudar, repita o Passo 2.
+
+
+PASSO 2 - CRIAR O LOGIN DO GOOGLE (gratuito, uns 15 minutos)
+------------------------------------------------------------
+Os nomes dos menus do Google mudam de tempos em tempos; procure por nomes parecidos.
+
+  1. Acesse console.cloud.google.com e crie um projeto (ex.: Registro de Ligacoes).
+  2. Menu APIs e serviços > Biblioteca: ative "Google Drive API" e "Google Calendar API".
+  3. Menu APIs e serviços > Tela de permissão OAuth (ou "Google Auth Platform"):
+       - Tipo de usuário: Externo
+       - Informe o nome do app e o seu e-mail
+       - Escopos: adicione
+           .../auth/drive.appdata
+           .../auth/calendar.events
+       - Usuários de teste: adicione o seu Gmail e o de quem vai testar.
+         (Enquanto o app estiver em "Teste", só essas pessoas conseguem entrar,
+          até 100 pessoas.)
+  4. Menu Credenciais > Criar credenciais > ID do cliente OAuth:
+       - Tipo: Aplicativo da Web
+       - Origens JavaScript autorizadas: o endereço do Passo 1,
+         sem barra no final e sem caminho (ex.: https://meuapp.netlify.app)
+       - Copie o "ID do cliente" (termina com .apps.googleusercontent.com)
+
+
+PASSO 3 - COLOCAR O ID NO APP
+-----------------------------
+  Opção A (recomendada): abra o index.html no Bloco de Notas, procure
+  GOOGLE_CLIENT_ID = '' e cole o ID entre as aspas. Salve e envie a pasta de novo
+  para a hospedagem.
+
+  Opção B: abra o app, vá na aba Google e cole o ID no campo. Vale só para
+  aquele aparelho.
+
+
+PASSO 4 - INSTALAR COMO APP
+---------------------------
+  Android (Chrome): menu de três pontos > Instalar app (ou Adicionar à tela inicial).
+  iPhone (Safari): botão Compartilhar > Adicionar à Tela de Início.
+  Computador (Chrome ou Edge): ícone de instalar na barra de endereço.
+
+Depois, toque em "Entrar com Google" no topo do app e aceite as permissões.
+
+
+USO NO CELULAR E NO COMPUTADOR
+------------------------------
+Entre com a MESMA conta Google nos dois. Os cadastros e o histórico são
+sincronizados pelo Google Drive. O app guarda também uma cópia no aparelho e
+abre sem internet; na volta da conexão, sincroniza sozinho.
+
+
+ONDE FICAM OS DADOS
+-------------------
+- No Google Drive de cada pessoa, em um arquivo oculto do app (ligacoes.json).
+  Ele não aparece em "Meu Drive" e só este app acessa. Você, que publicou o app,
+  não vê os dados de ninguém.
+- Neste aparelho (cópia local).
+- Na aba Google há botões para exportar uma planilha (CSV, abre no Excel),
+  exportar um backup e importar um backup.
+
+
+OBSERVAÇÕES
+-----------
+- A sessão do Google dura cerca de 1 hora. Quando expira, aparece o botão
+  "Reconectar" no topo. Os dados continuam salvos no aparelho e sincronizam depois.
+- O alerta "Hora de ligar" aparece na tela com o app aberto. Para aviso com o
+  celular bloqueado, mantenha ligada a opção de criar evento com lembrete na
+  aba Google: o lembrete vem da Google Agenda (10 minutos antes).
+- Para liberar o app a qualquer pessoa, e não só aos usuários de teste, o Google
+  exige uma verificação do aplicativo por causa da permissão da Agenda.
+- O histórico nunca é apagado ao concluir uma ligação. Só é possível excluir
+  registros que ainda não foram concluídos.
+- Publicar na Play Store é possível depois, empacotando este PWA com PWABuilder.

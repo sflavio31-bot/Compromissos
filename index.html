@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PPFC Lean Soluction - Registro de Ligações</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PPFC Ligações">
+<style>
+:root{color-scheme:light;--bg:#f7f5f0;--card:#fff;--tx:#1a1814;--mut:#6f6a5f;--line:#e6e1d4;--pri:#8f6a00;--on:#fff;--bad:#c62828;--ok:#1a7f37;--chip:#f1ede2}
+:root[data-tema=escuro]{color-scheme:dark;--bg:#080808;--card:#121212;--tx:#f3efe6;--mut:#9b968a;--line:#2a2620;--pri:#f0c868;--on:#14110a;--bad:#ff7b7b;--ok:#5fd08a;--chip:#1c1a16}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){color-scheme:dark;--bg:#080808;--card:#121212;--tx:#f3efe6;--mut:#9b968a;--line:#2a2620;--pri:#f0c868;--on:#14110a;--bad:#ff7b7b;--ok:#5fd08a;--chip:#1c1a16}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.dataset.tema='escuro';try{var t=localStorage.getItem('ligacoes_tema');if(t==='claro')document.documentElement.dataset.tema='claro';else if(t==='auto')delete document.documentElement.dataset.tema}catch(e){}</script>
+</head>
+<body>
+
+<style>
+header{padding:calc(env(safe-area-inset-top) + 14px) 16px 8px}
+h1{font-size:20px;margin:0}
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ident{display:flex;align-items:center;gap:10px}
+.logo{width:46px;height:46px;border-radius:12px;background:#080808;flex:none}
+.marca{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pri);font-weight:700}
+#b-tema{min-height:36px;padding:6px 10px;font-size:14px;white-space:nowrap}
+#aviso{font-size:13px;color:var(--mut);margin-top:4px}
+main{padding:0 12px;max-width:640px;margin:0 auto}
+</style>
+<header>
+  <div class="topo">
+    <div class="ident"><img class="logo" alt="PPFC" src="data:image/png;base64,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"><div><div class="marca">PPFC Lean Soluction</div><h1>Registro de Ligações</h1></div></div>
+    <button type="button" class="btn" id="b-tema"></button>
+  </div>
+  <div id="aviso">Carregando...</div>
+  <div class="btns" style="margin-top:8px" id="sync-btns"></div>
+</header>
+
+<main>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=search],input[type=datetime-local],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{min-height:110px;resize:vertical}
+.btn{color:var(--tx);border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:600}
+.btn.bad{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips .btn{min-height:36px;padding:6px 10px;font-size:14px}
+.chips .btn.on{background:var(--pri);border-color:var(--pri);color:var(--on)}
+#msg{margin-top:10px;font-size:14px;color:var(--ok);min-height:20px}
+#msg.erro{color:var(--bad)}
+.lk{color:var(--pri);font-weight:600}
+</style>
+<section id="v-registrar">
+  <div class="card">
+    <strong id="f-titulo">Nova ligação</strong>
+    <label for="f-empresa">Nome da empresa *</label>
+    <input type="text" id="f-empresa" autocomplete="off">
+    <label for="f-nome">Nome do contato</label>
+    <input type="text" id="f-nome" autocomplete="off">
+    <label for="f-telefone">Telefone</label>
+    <input type="tel" id="f-telefone" autocomplete="off">
+    <label for="f-resumo">Resumo da conversa</label>
+    <textarea id="f-resumo"></textarea>
+    <label for="f-status">Status</label>
+    <select id="f-status">
+      <option>Novo contato</option><option>Não atendeu</option><option>Retornar</option>
+      <option>Interessado</option><option>Proposta enviada</option><option>Fechado</option>
+      <option>Pós-venda</option><option>Nova venda</option><option>Sem interesse</option>
+    </select>
+    <label for="f-proxima">Próxima ligação</label>
+    <input type="datetime-local" id="f-proxima">
+    <div class="chips" id="chips"></div>
+    <div class="btns">
+      <button class="btn pri" id="b-salvar" type="button">Salvar</button>
+      <button class="btn" id="b-novo" type="button">Limpar / Novo</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+</section>
+
+<style>
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.mut{color:var(--mut);font-size:14px}
+.tag{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--chip);white-space:nowrap}
+.tag.bad{background:var(--bad);color:#fff}
+.card.late{border-color:var(--bad)}
+.res{margin:8px 0 0;white-space:pre-wrap;font-size:15px}
+.tel{display:inline-block;margin-top:6px;color:var(--pri);text-decoration:none;font-weight:600}
+.vazio{text-align:center;color:var(--mut);padding:36px 12px}
+.dia{font-size:14px;margin:18px 4px 0;color:var(--mut)}
+.dia::first-letter{text-transform:uppercase}
+.tabela{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:6px}
+.lin{border-bottom:1px solid var(--line)}
+.lin:last-child{border-bottom:0}
+.lin.late{box-shadow:inset 3px 0 0 var(--bad)}
+.lin-top{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;cursor:pointer;min-height:52px}
+.hora{font-weight:700;font-variant-numeric:tabular-nums}
+.lin.late .hora{color:var(--bad)}
+.lin-det{padding:0 12px 12px}
+</style>
+<section id="v-agenda" hidden>
+  <div class="chips" id="ag-visao"></div>
+  <div class="chips" id="ag-ordem"></div>
+  <div class="chips" id="ag-periodo"></div>
+  <div id="lista-agenda"></div>
+</section>
+
+<section id="v-historico" hidden>
+  <input type="search" id="busca" placeholder="Buscar empresa, contato, telefone ou resumo" style="margin-top:8px">
+  <div class="chips" id="hi-filtro"></div>
+  <div id="lista-hist"></div>
+</section>
+
+<section id="v-google" hidden>
+  <div class="card">
+    <strong>Google Agenda</strong>
+    <p class="mut" id="g-info" style="margin:6px 0 0"></p>
+    <div id="g-cid">
+      <label for="g-client">ID de cliente OAuth do Google (fornecido por quem publicou o app)</label>
+      <input type="text" id="g-client" autocomplete="off" placeholder="123456-abc.apps.googleusercontent.com">
+    </div>
+    <label id="g-auto-l" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="g-auto" checked> Criar evento com lembrete ao salvar a próxima ligação</label>
+    <div class="btns" id="g-btns"></div>
+    <div class="mut" id="g-msg" style="margin-top:8px"></div>
+  </div>
+  <h2 style="font-size:15px;margin:16px 4px 0">Próximos compromissos (14 dias)</h2>
+  <div id="g-eventos"></div>
+  <h2 style="font-size:15px;margin:16px 4px 0">Ligações para enviar à agenda</h2>
+  <div id="lista-google"></div>
+  <div class="card" style="margin-top:20px">
+    <strong>Backup e exportação</strong>
+    <p class="mut" style="margin:6px 0 0">Seus dados também ficam salvos neste aparelho. Exporte uma cópia quando quiser.</p>
+    <div class="btns">
+      <button class="btn" type="button" id="b-csv">Exportar planilha (CSV)</button>
+      <button class="btn" type="button" id="b-json">Exportar backup</button>
+      <button class="btn" type="button" id="b-imp">Importar backup</button>
+    </div>
+    <input type="file" id="imp-arq" accept=".json,application/json" hidden>
+    <div class="mut" id="bk-msg" style="margin-top:8px"></div>
+  </div>
+</section>
+
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;padding:14px 2px;min-height:56px;font-size:14px;color:var(--mut);cursor:pointer}
+nav button.on{color:var(--pri);font-weight:700}
+.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;line-height:18px}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+#dlg>.sheet{background:var(--card);width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h3{margin:0 0 6px;font-size:18px}
+.sheet .item{border-top:1px solid var(--line);padding:10px 0}
+</style>
+<nav id="tabs">
+  <button type="button" data-v="registrar" class="on">Registrar</button>
+  <button type="button" data-v="agenda">Agenda<span class="badge" id="badge" hidden>0</span></button>
+  <button type="button" data-v="historico">Histórico</button>
+  <button type="button" data-v="google">Google</button>
+</nav>
+<div id="dlg" hidden></div>
+
+<script>
+const LS_KEY = 'ligacoes_v1';
+const LS_PREFS = 'ligacoes_prefs';
+let items = [];
+let store = null;
+let usandoLocal = false;
+let editId = null;
+let origemId = null;
+const abertos = new Set();
+const fila = new Set();
+let audioCtx = null;
+let ordem = 'asc';
+let periodo = 'todas';
+let visao = 'cartoes';
+let filtroHist = 'todas';
+const abertosAg = new Set();
+try {
+  const p = JSON.parse(localStorage.getItem(LS_PREFS) || '{}');
+  if (p.ordem === 'desc') ordem = 'desc';
+  if (p.visao === 'lista') visao = 'lista';
+  if (['todas', 'atrasadas', 'hoje', '7dias'].includes(p.periodo)) periodo = p.periodo;
+} catch (e) {}
+function salvarPrefs() { try { localStorage.setItem(LS_PREFS, JSON.stringify({ ordem, periodo, visao })); } catch (e) {} }
+
+const $ = id => document.getElementById(id);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(c));
+  }
+  return e;
+}
+const btn = (txt, fn, cls) => h('button', { class: 'btn ' + (cls || ''), type: 'button', onclick: fn }, txt);
+const chip = (txt, fn, on) => btn(txt, fn, on ? 'on' : '');
+const fmt = ms => ms ? new Date(ms).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+const pad = n => String(n).padStart(2, '0');
+const toInput = ms => { const d = new Date(ms); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function aviso(t) { $('aviso').textContent = t || ''; }
+
+/* tema: automático (segue o aparelho), claro ou escuro */
+const TEMAS = ['auto', 'claro', 'escuro'];
+const ROTULO_TEMA = { auto: '◐ Auto', claro: '☀ Claro', escuro: '☾ Escuro' };
+function temaAtual() { try { const t = localStorage.getItem('ligacoes_tema'); return TEMAS.includes(t) ? t : 'escuro'; } catch (e) { return 'escuro'; } }
+function aplicarTema(t) {
+  const r = document.documentElement;
+  if (t === 'auto') delete r.dataset.tema; else r.dataset.tema = t;
+  try { localStorage.setItem('ligacoes_tema', t); } catch (e) {}
+  const escuro = t === 'escuro' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.setAttribute('content', escuro ? '#080808' : '#f7f5f0');
+  $('b-tema').textContent = ROTULO_TEMA[t];
+}
+$('b-tema').addEventListener('click', () => aplicarTema(TEMAS[(TEMAS.indexOf(temaAtual()) + 1) % TEMAS.length]));
+aplicarTema(temaAtual());
+
+/* quem: a empresa vem primeiro; o contato aparece em seguida */
+const titulo = it => it.empresa || it.nome || '(sem nome)';
+const contato = it => (it.empresa && it.nome) ? it.nome : '';
+const sub = it => [contato(it), it.status].filter(Boolean).join(' · ');
+const telHref = t => 'tel:' + t.replace(/[^\d+]/g, '');
+
+/* Google Agenda: link de criação de evento (o usuário confirma no Google) */
+function gcalUrl(it) {
+  const z = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const det = [contato(it) && 'Contato: ' + it.nome, it.telefone && 'Telefone: ' + it.telefone, it.resumo && 'Última conversa: ' + it.resumo]
+    .filter(Boolean).join('\n').slice(0, 800);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Ligar: ' + titulo(it)) +
+    '&dates=' + z(it.proxima) + '/' + z(it.proxima + 1800000) + '&details=' + encodeURIComponent(det);
+}
+const linkGoogle = (it, cls) => h('a', { class: cls || 'btn', href: gcalUrl(it), target: '_blank', rel: 'noopener' }, '+ Google Agenda');
+
+/* Google (cada pessoa entra com a própria conta): o Drive guarda os dados e a Agenda recebe os eventos.
+   Requer o app hospedado em https e um ID de cliente OAuth (Google Cloud). */
+const GOOGLE_CLIENT_ID = ''; // cole aqui o ID de cliente (ou deixe vazio e cole na aba Google)
+const ESCOPO_DRIVE = 'https://www.googleapis.com/auth/drive.appdata';
+const ESCOPO_AGENDA = 'https://www.googleapis.com/auth/calendar.events';
+const GC = { cfg: { clientId: '', auto: true }, token: null, exp: 0, drive: false, agenda: false, eventos: [] };
+const SYNC = { arquivoId: null, ocupado: false, pendente: false, timer: null, ultimo: 0, erro: '' };
+const gcHttps = () => location.protocol === 'https:' || location.hostname === 'localhost';
+const gcConectado = () => !!GC.token && Date.now() < GC.exp;
+const gcDrive = () => gcConectado() && GC.drive;
+const gcAgenda = () => gcConectado() && GC.agenda;
+const hhmm = ms => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+const jaEntrou = () => { try { return localStorage.getItem('ligacoes_jaentrou') === '1'; } catch (e) { return false; } };
+
+function gcMsg(t, erro) { const m = $('g-msg'); m.textContent = t || ''; m.style.color = erro ? 'var(--bad)' : ''; }
+function gcSalvarCfg() {
+  GC.cfg.clientId = GOOGLE_CLIENT_ID || $('g-client').value.trim();
+  GC.cfg.auto = $('g-auto').checked;
+  try { localStorage.setItem('ligacoes_gcfg', JSON.stringify({ clientId: GC.cfg.clientId, auto: GC.cfg.auto })); } catch (e) {}
+}
+function gcCarregarScript() {
+  return new Promise((ok, falha) => {
+    if (window.google && google.accounts && google.accounts.oauth2) return ok();
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.onload = () => ok(); s.onerror = () => falha(new Error('gsi'));
+    document.head.append(s);
+  });
+}
+async function gcEntrar() {
+  gcSalvarCfg();
+  if (!GC.cfg.clientId) { mostrar('google'); gcMsg('Cole o ID de cliente OAuth do Google primeiro.', true); return; }
+  try { await gcCarregarScript(); } catch (e) { gcMsg('Não foi possível carregar o login do Google (sem internet ou bloqueado).', true); mostrar('google'); return; }
+  const cliente = google.accounts.oauth2.initTokenClient({
+    client_id: GC.cfg.clientId,
+    scope: ESCOPO_DRIVE + ' ' + ESCOPO_AGENDA,
+    callback: r => {
+      if (r.error) { gcMsg('Login não concluído: ' + r.error, true); return; }
+      GC.token = r.access_token; GC.exp = Date.now() + (Number(r.expires_in || 3600) - 60) * 1000;
+      GC.drive = google.accounts.oauth2.hasGrantedAllScopes(r, ESCOPO_DRIVE);
+      GC.agenda = google.accounts.oauth2.hasGrantedAllScopes(r, ESCOPO_AGENDA);
+      try { localStorage.setItem('ligacoes_jaentrou', '1'); } catch (e) {}
+      gcMsg(GC.drive ? 'Conectado.' : 'Conectado, mas sem permissão para o Google Drive: os dados não serão sincronizados.', !GC.drive);
+      if (GC.agenda) gcListar();
+      if (GC.drive) driveSync();
+      renderGoogle(); atualizarSyncUI();
+    }
+  });
+  cliente.requestAccessToken();
+}
+function gcSair() {
+  try { google.accounts.oauth2.revoke(GC.token, () => {}); } catch (e) {}
+  GC.token = null; GC.drive = false; GC.agenda = false; GC.eventos = [];
+  try { localStorage.removeItem('ligacoes_jaentrou'); } catch (e) {}
+  gcMsg(''); renderGoogle(); atualizarSyncUI();
+}
+async function gFetch(url, o, texto) {
+  if (!gcConectado()) throw new Error('auth');
+  const r = await fetch(url, { ...(o || {}), headers: { Authorization: 'Bearer ' + GC.token, ...((o && o.headers) || {}) } });
+  if (r.status === 401) { GC.token = null; throw new Error('auth'); }
+  if (r.status === 204) return null;
+  if (texto) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+  return j;
+}
+function gcApi(caminho, opcoes) {
+  return gFetch('https://www.googleapis.com/calendar/v3' + caminho, { ...(opcoes || {}), headers: { 'Content-Type': 'application/json' } });
+}
+function gcErro(e) {
+  gcMsg(e.message === 'auth' ? 'Sua sessão do Google expirou. Toque em Reconectar.' : 'Erro no Google: ' + e.message, true);
+  renderGoogle(); atualizarSyncUI();
+}
+
+/* ----- Google Agenda ----- */
+function gcCorpo(it) {
+  const desc = [contato(it) && 'Contato: ' + it.nome, it.telefone && 'Telefone: ' + it.telefone, it.status && 'Status: ' + it.status, it.resumo && 'Última conversa: ' + it.resumo].filter(Boolean).join('\n');
+  return JSON.stringify({
+    status: 'confirmed',
+    summary: 'Ligar: ' + titulo(it),
+    description: desc,
+    start: { dateTime: new Date(it.proxima).toISOString() },
+    end: { dateTime: new Date(it.proxima + 1800000).toISOString() },
+    reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 10 }] }
+  });
+}
+async function gcSincronizar(it) {
+  if (!gcAgenda() || !it.proxima || it.concluida) return;
+  try {
+    let ev = null;
+    if (it.gcalId) {
+      try { ev = await gcApi('/calendars/primary/events/' + encodeURIComponent(it.gcalId), { method: 'PATCH', body: gcCorpo(it) }); }
+      catch (e) { if (e.message === 'auth') throw e; ev = null; }
+    }
+    if (!ev) ev = await gcApi('/calendars/primary/events', { method: 'POST', body: gcCorpo(it) });
+    if (ev && ev.id !== it.gcalId) {
+      const atual = items.find(x => x.id === it.id) || it;
+      salvarItem({ ...atual, gcalId: ev.id });
+    }
+    gcMsg('Evento salvo no Google Agenda.');
+    gcListar();
+  } catch (e) { gcErro(e); }
+}
+function gcExcluirEvento(it) {
+  if (it.gcalId && gcAgenda()) gcApi('/calendars/primary/events/' + encodeURIComponent(it.gcalId), { method: 'DELETE' }).catch(() => {});
+}
+async function gcListar() {
+  if (!gcAgenda()) return;
+  try {
+    const min = new Date().toISOString(), max = new Date(Date.now() + 14 * 86400000).toISOString();
+    const j = await gcApi('/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=50&timeMin=' + encodeURIComponent(min) + '&timeMax=' + encodeURIComponent(max));
+    GC.eventos = (j && j.items) || [];
+    renderGoogle();
+  } catch (e) { gcErro(e); }
+}
+function iniciarGoogle() {
+  try { const c = JSON.parse(localStorage.getItem('ligacoes_gcfg') || '{}'); GC.cfg.clientId = c.clientId || ''; GC.cfg.auto = c.auto !== false; } catch (e) {}
+  if (GOOGLE_CLIENT_ID) GC.cfg.clientId = GOOGLE_CLIENT_ID;
+  $('g-client').value = GC.cfg.clientId; $('g-auto').checked = GC.cfg.auto;
+  $('g-client').addEventListener('change', gcSalvarCfg);
+  $('g-auto').addEventListener('change', gcSalvarCfg);
+}
+
+/* ---------- armazenamento: neste aparelho + Google Drive ---------- */
+let dados = []; // tudo, inclusive registros excluídos (necessário para a sincronização)
+function lerLocal() {
+  try { const j = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); return Array.isArray(j) ? j : []; } catch (e) { return []; }
+}
+function persistir() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(dados)); } catch (e) { aviso('Sem espaço para salvar neste aparelho.'); }
+}
+function refazer() { items = dados.filter(x => !x.excluido); }
+function salvarItem(it) {
+  const novo = { ...it, atualizado: Date.now() };
+  const i = dados.findIndex(x => x.id === novo.id);
+  if (i >= 0) dados[i] = novo; else dados.push(novo);
+  persistir(); refazer(); render(); agendarSync();
+}
+function removerItem(id) {
+  const i = dados.findIndex(x => x.id === id);
+  const lapide = { id, excluido: true, atualizado: Date.now() };
+  if (i >= 0) dados[i] = lapide; else dados.push(lapide);
+  persistir(); refazer(); render(); agendarSync();
+}
+function mesclar(a, b) {
+  const m = new Map();
+  for (const x of [...a, ...b]) {
+    const y = m.get(x.id);
+    if (!y || (x.atualizado || 0) > (y.atualizado || 0)) m.set(x.id, x);
+  }
+  return [...m.values()];
+}
+
+function agendarSync() {
+  if (!gcDrive()) return;
+  clearTimeout(SYNC.timer);
+  SYNC.timer = setTimeout(driveSync, 1500);
+}
+async function driveSync() {
+  if (!gcDrive()) { atualizarSyncUI(); return; }
+  if (SYNC.ocupado) { SYNC.pendente = true; return; }
+  SYNC.ocupado = true; SYNC.erro = ''; atualizarSyncUI();
+  try {
+    if (!SYNC.arquivoId) {
+      const q = encodeURIComponent("name='ligacoes.json' and 'appDataFolder' in parents and trashed=false");
+      const j = await gFetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=' + q);
+      SYNC.arquivoId = (j.files && j.files[0] && j.files[0].id) || null;
+    }
+    let remoto = [];
+    if (SYNC.arquivoId) {
+      const t = await gFetch('https://www.googleapis.com/drive/v3/files/' + SYNC.arquivoId + '?alt=media', {}, true);
+      try { const x = JSON.parse(t); remoto = Array.isArray(x.itens) ? x.itens.filter(y => y && typeof y.id === 'string') : []; } catch (e) { remoto = []; }
+    }
+    dados = mesclar(dados, remoto); persistir(); refazer(); render();
+    const corpo = JSON.stringify({ versao: 1, itens: dados });
+    if (SYNC.arquivoId) {
+      await gFetch('https://www.googleapis.com/upload/drive/v3/files/' + SYNC.arquivoId + '?uploadType=media',
+        { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: corpo });
+    } else {
+      const lim = 'lig' + Date.now();
+      const meta = JSON.stringify({ name: 'ligacoes.json', parents: ['appDataFolder'] });
+      const mp = '--' + lim + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta +
+        '\r\n--' + lim + '\r\nContent-Type: application/json\r\n\r\n' + corpo + '\r\n--' + lim + '--';
+      const j = await gFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',
+        { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + lim }, body: mp });
+      SYNC.arquivoId = j.id;
+    }
+    SYNC.ultimo = Date.now();
+  } catch (e) {
+    SYNC.erro = e.message === 'auth' ? '' : e.message;
+  } finally {
+    SYNC.ocupado = false; atualizarSyncUI();
+    if (SYNC.pendente) { SYNC.pendente = false; driveSync(); }
+  }
+}
+function atualizarSyncUI() {
+  const nos = [];
+  let texto;
+  if (!gcHttps()) {
+    texto = 'Dados salvos só neste aparelho.';
+  } else if (gcDrive()) {
+    texto = SYNC.erro ? 'Erro ao sincronizar: ' + SYNC.erro
+      : SYNC.ocupado ? 'Sincronizando com o Google Drive...'
+      : SYNC.ultimo ? 'Sincronizado com o Google Drive às ' + hhmm(SYNC.ultimo) + '.' : 'Conectado ao Google Drive.';
+    nos.push(btn('Sincronizar agora', driveSync));
+  } else if (gcConectado()) {
+    texto = 'Conectado, mas sem permissão do Google Drive. Reconecte e aceite todas as permissões.';
+    nos.push(btn('Reconectar', gcEntrar, 'pri'));
+  } else if (jaEntrou()) {
+    texto = 'Sua sessão do Google expirou. Reconecte para sincronizar.';
+    nos.push(btn('Reconectar', gcEntrar, 'pri'));
+  } else {
+    texto = 'Dados só neste aparelho. Entre com o Google para usar no celular e no computador.';
+    nos.push(btn('Entrar com Google', gcEntrar, 'pri'));
+  }
+  aviso(texto);
+  $('sync-btns').replaceChildren(...nos);
+}
+
+/* ---------- backup e exportação ---------- */
+function baixar(nome, conteudo, tipo) {
+  const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+  const a = h('a', { href: url, download: nome });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function csvCel(v) {
+  let t = String(v == null ? '' : v);
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; // evita fórmulas ao abrir no Excel
+  return '"' + t.replace(/"/g, '""') + '"';
+}
+function exportarCsv() {
+  const cab = ['Empresa', 'Contato', 'Telefone', 'Status', 'Resumo', 'Data da ligação', 'Próxima ligação', 'Retorno concluído'];
+  const linhas = items.slice().sort((a, b) => (b.criado || 0) - (a.criado || 0))
+    .map(i => [i.empresa, i.nome, i.telefone, i.status, i.resumo, fmt(i.criado), fmt(i.proxima), i.concluida ? 'Sim' : 'Não'].map(csvCel).join(';'));
+  baixar('ligacoes.csv', '\ufeff' + [cab.map(csvCel).join(';'), ...linhas].join('\r\n'), 'text/csv;charset=utf-8');
+  $('bk-msg').textContent = 'Planilha exportada (' + items.length + ' registros).';
+}
+function exportarJson() {
+  const d = new Date();
+  const nome = 'backup_ligacoes_' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+  baixar(nome, JSON.stringify({ versao: 1, itens: dados }), 'application/json');
+  $('bk-msg').textContent = 'Backup exportado.';
+}
+function importarJson(arquivo) {
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    try {
+      const x = JSON.parse(leitor.result);
+      const lista = (Array.isArray(x) ? x : x.itens);
+      if (!Array.isArray(lista)) throw new Error('formato');
+      const validos = lista.filter(y => y && typeof y.id === 'string');
+      dados = mesclar(dados, validos); persistir(); refazer(); render(); agendarSync();
+      $('bk-msg').textContent = 'Backup importado: ' + validos.length + ' registros mesclados.';
+    } catch (e) { $('bk-msg').textContent = 'Arquivo de backup inválido.'; }
+  };
+  leitor.readAsText(arquivo);
+}
+$('b-csv').addEventListener('click', exportarCsv);
+$('b-json').addEventListener('click', exportarJson);
+$('b-imp').addEventListener('click', () => $('imp-arq').click());
+$('imp-arq').addEventListener('change', e => { if (e.target.files[0]) importarJson(e.target.files[0]); e.target.value = ''; });
+
+/* ---------- navegação ---------- */
+const VISTAS = ['registrar', 'agenda', 'historico', 'google'];
+function mostrar(v) {
+  for (const s of VISTAS) $('v-' + s).hidden = s !== v;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.v)));
+
+/* ---------- formulário ---------- */
+function setVal(id, v) {
+  const e = $(id);
+  e.value = v;
+  e.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function msg(t, erro, link) {
+  const m = $('msg');
+  m.className = erro ? 'erro' : '';
+  m.replaceChildren(t || '');
+  if (link) m.append(' ', link);
+}
+function atalho(dias, horas) {
+  const d = new Date();
+  if (horas) d.setHours(d.getHours() + horas);
+  else { d.setDate(d.getDate() + dias); d.setHours(9, 0, 0, 0); }
+  setVal('f-proxima', toInput(d.getTime()));
+}
+[['Amanhã 9h', () => atalho(1)], ['+3 dias', () => atalho(3)], ['+1 semana', () => atalho(7)], ['+2 semanas', () => atalho(14)], ['Limpar data', () => setVal('f-proxima', '')]]
+  .forEach(([t, f]) => $('chips').append(btn(t, f)));
+
+function limpar() {
+  editId = null; origemId = null;
+  ['f-empresa', 'f-nome', 'f-telefone', 'f-resumo', 'f-proxima'].forEach(i => setVal(i, ''));
+  setVal('f-status', 'Novo contato');
+  $('f-titulo').textContent = 'Nova ligação';
+}
+function carregar(it, modo) {
+  limpar();
+  setVal('f-empresa', it.empresa || ''); setVal('f-nome', it.nome || ''); setVal('f-telefone', it.telefone || '');
+  if (modo === 'editar') {
+    editId = it.id;
+    setVal('f-resumo', it.resumo || ''); setVal('f-status', it.status || 'Novo contato');
+    if (it.proxima) setVal('f-proxima', toInput(it.proxima));
+    $('f-titulo').textContent = 'Editando ligação';
+  } else {
+    if (modo === 'retorno') origemId = it.id;
+    $('f-titulo').textContent = 'Nova ligação para ' + titulo(it);
+  }
+  msg('');
+  mostrar('registrar');
+}
+function salvar() {
+  const empresa = $('f-empresa').value.trim();
+  const nome = $('f-nome').value.trim();
+  if (!empresa && !nome) { msg('Informe o nome da empresa.', true); $('f-empresa').focus(); return; }
+  const pv = $('f-proxima').value;
+  const proxima = pv ? new Date(pv).getTime() : null;
+  if (pv && isNaN(proxima)) { msg('Data da próxima ligação inválida.', true); return; }
+  const base = editId ? items.find(i => i.id === editId) : null;
+  const mesma = !!base && base.proxima === proxima;
+  const it = {
+    id: editId || novoId(),
+    empresa,
+    nome,
+    telefone: $('f-telefone').value.trim(),
+    resumo: $('f-resumo').value.trim(),
+    status: $('f-status').value,
+    criado: base ? base.criado : Date.now(),
+    proxima,
+    concluida: mesma ? !!base.concluida : false,
+    alertado: mesma ? !!base.alertado : false,
+    gcalId: base ? (base.gcalId || null) : null
+  };
+  const origem = !editId && origemId ? items.find(i => i.id === origemId) : null;
+  salvarItem(it);
+  if (GC.cfg.auto && it.proxima) gcSincronizar(it);
+  if (origem) salvarItem({ ...origem, concluida: true });
+  limpar();
+  msg('Ligação de ' + titulo(it) + ' salva às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '.', false, proxima ? linkGoogle(it, 'lk') : null);
+}
+$('b-salvar').addEventListener('click', salvar);
+$('b-novo').addEventListener('click', () => { limpar(); msg(''); });
+
+/* ---------- diálogos ---------- */
+function fecharDlg() { $('dlg').hidden = true; $('dlg').replaceChildren(); }
+function abrirDlg(...conteudo) {
+  const d = $('dlg');
+  d.replaceChildren(h('div', { class: 'sheet' }, conteudo));
+  d.hidden = false;
+}
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg') && !$('dlg').dataset.fixo) fecharDlg(); });
+
+function dlgAdiar(it) {
+  const campo = h('input', { type: 'datetime-local', id: 'adiar-dt' });
+  campo.value = toInput(Math.max(Date.now(), it.proxima || 0) + 3600000);
+  const reag = ms => {
+    fecharDlg();
+    const novo = { ...it, proxima: ms, alertado: false, concluida: false };
+    salvarItem(novo);
+    if (GC.cfg.auto) gcSincronizar(novo);
+  };
+  const em = (dias, horas) => () => {
+    const d = new Date();
+    if (horas) d.setHours(d.getHours() + horas); else { d.setDate(d.getDate() + dias); d.setHours(9, 0, 0, 0); }
+    reag(d.getTime());
+  };
+  abrirDlg(
+    h('h3', {}, 'Adiar ligação'),
+    h('div', { class: 'mut' }, titulo(it)),
+    h('div', { class: 'chips' }, btn('+1 hora', em(0, 1)), btn('+3 horas', em(0, 3)), btn('Amanhã 9h', em(1)), btn('+3 dias', em(3))),
+    h('label', { for: 'adiar-dt' }, 'Ou escolha data e hora'),
+    campo,
+    h('div', { class: 'btns' },
+      btn('Salvar', () => { const t = new Date(campo.value).getTime(); if (!isNaN(t)) reag(t); }, 'pri'),
+      btn('Cancelar', fecharDlg))
+  );
+}
+function dlgExcluir(it) {
+  abrirDlg(
+    h('h3', {}, 'Excluir registro?'),
+    h('div', { class: 'mut' }, [titulo(it), contato(it)].filter(Boolean).join(' - ')),
+    h('div', { class: 'btns' },
+      btn('Excluir', () => { fecharDlg(); abertos.delete(it.id); gcExcluirEvento(it); removerItem(it.id); }, 'bad'),
+      btn('Cancelar', fecharDlg))
+  );
+}
+function concluir(it) { salvarItem({ ...it, concluida: true }); }
+
+/* ---------- Agenda (ordenar por data) ---------- */
+function noPeriodo(it, agora) {
+  if (periodo === 'atrasadas') return it.proxima <= agora;
+  const fimHoje = new Date(); fimHoje.setHours(23, 59, 59, 999);
+  if (periodo === 'hoje') return it.proxima <= fimHoje.getTime();
+  if (periodo === '7dias') return it.proxima <= fimHoje.getTime() + 6 * 86400000;
+  return true;
+}
+function rotuloDia(ms) {
+  const d = new Date(ms); d.setHours(0, 0, 0, 0);
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const diff = Math.round((d - hoje) / 86400000);
+  const base = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+  if (diff === 0) return 'Hoje · ' + base;
+  if (diff === 1) return 'Amanhã · ' + base;
+  if (diff < 0) return base + ' (atrasada)';
+  return base;
+}
+function cardAgenda(it, agora) {
+  const atras = it.proxima <= agora;
+  return h('article', { class: 'card' + (atras ? ' late' : '') },
+    h('div', { class: 'row' }, h('strong', {}, titulo(it)), h('span', { class: 'tag' + (atras ? ' bad' : '') }, (atras ? 'Atrasada · ' : '') + fmt(it.proxima))),
+    h('div', { class: 'mut' }, sub(it)),
+    it.telefone && h('a', { class: 'tel', href: telHref(it.telefone) }, it.telefone),
+    it.resumo && h('p', { class: 'res' }, it.resumo),
+    h('div', { class: 'btns' },
+      btn('Registrar', () => carregar(it, 'retorno'), 'pri'),
+      btn('Adiar', () => dlgAdiar(it)),
+      btn('Feita', () => concluir(it)),
+      linkGoogle(it))
+  );
+}
+function linhaAgenda(it, agora) {
+  const atras = it.proxima <= agora;
+  const aberto = abertosAg.has(it.id);
+  const hora = new Date(it.proxima).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  return h('div', { class: 'lin' + (atras ? ' late' : '') },
+    h('div', { class: 'lin-top', onclick: () => { aberto ? abertosAg.delete(it.id) : abertosAg.add(it.id); renderAgenda(); } },
+      h('span', { class: 'hora' }, hora),
+      h('div', {}, h('strong', {}, titulo(it)), h('div', { class: 'mut' }, [contato(it), it.telefone].filter(Boolean).join(' · '))),
+      h('span', { class: 'tag' + (atras ? ' bad' : '') }, it.status || '-')),
+    aberto && h('div', { class: 'lin-det' },
+      it.telefone && h('a', { class: 'tel', href: telHref(it.telefone) }, it.telefone),
+      it.resumo && h('p', { class: 'res' }, it.resumo),
+      h('div', { class: 'btns' },
+        btn('Registrar', () => carregar(it, 'retorno'), 'pri'),
+        btn('Adiar', () => dlgAdiar(it)),
+        btn('Feita', () => concluir(it)),
+        linkGoogle(it)))
+  );
+}
+function renderAgenda() {
+  $('ag-visao').replaceChildren(
+    h('span', { class: 'mut', style: 'align-self:center' }, 'Visão:'),
+    chip('Cartões', () => { visao = 'cartoes'; salvarPrefs(); renderAgenda(); }, visao === 'cartoes'),
+    chip('Lista', () => { visao = 'lista'; salvarPrefs(); renderAgenda(); }, visao === 'lista'));
+  $('ag-ordem').replaceChildren(
+    h('span', { class: 'mut', style: 'align-self:center' }, 'Data:'),
+    chip('Próximas primeiro', () => { ordem = 'asc'; salvarPrefs(); renderAgenda(); }, ordem === 'asc'),
+    chip('Mais distantes primeiro', () => { ordem = 'desc'; salvarPrefs(); renderAgenda(); }, ordem === 'desc'));
+  $('ag-periodo').replaceChildren(...[['todas', 'Todas'], ['atrasadas', 'Atrasadas'], ['hoje', 'Hoje'], ['7dias', '7 dias']]
+    .map(([k, t]) => chip(t, () => { periodo = k; salvarPrefs(); renderAgenda(); }, periodo === k)));
+  const box = $('lista-agenda');
+  const agora = Date.now();
+  const pend = items.filter(i => i.proxima && !i.concluida && noPeriodo(i, agora))
+    .sort((a, b) => ordem === 'asc' ? a.proxima - b.proxima : b.proxima - a.proxima);
+  if (!pend.length) { box.replaceChildren(h('div', { class: 'vazio' }, 'Nenhuma ligação neste filtro.')); return; }
+  const grupos = [];
+  for (const it of pend) {
+    const d = new Date(it.proxima).toDateString();
+    let g = grupos[grupos.length - 1];
+    if (!g || g.d !== d) { g = { d, rotulo: rotuloDia(it.proxima), itens: [] }; grupos.push(g); }
+    g.itens.push(it);
+  }
+  const nodes = [];
+  for (const g of grupos) {
+    nodes.push(h('h3', { class: 'dia' }, g.rotulo));
+    if (visao === 'lista') nodes.push(h('div', { class: 'tabela' }, g.itens.map(it => linhaAgenda(it, agora))));
+    else nodes.push(...g.itens.map(it => cardAgenda(it, agora)));
+  }
+  box.replaceChildren(...nodes);
+}
+
+/* ---------- Histórico (nunca apagado ao concluir) ---------- */
+function renderHist() {
+  const box = $('lista-hist');
+  $('hi-filtro').replaceChildren(...[['todas', 'Todas'], ['pendentes', 'Com retorno pendente'], ['concluidas', 'Concluídas']]
+    .map(([k, t]) => chip(t, () => { filtroHist = k; renderHist(); }, filtroHist === k)));
+  const q = $('busca').value.trim().toLowerCase();
+  const chave = i => (i.empresa || '').trim().toLowerCase() + '|' + (i.nome || '').trim().toLowerCase();
+  const contagem = {};
+  items.forEach(i => { contagem[chave(i)] = (contagem[chave(i)] || 0) + 1; });
+  const lista = items
+    .filter(i => !q || [i.empresa, i.nome, i.telefone, i.resumo].join(' ').toLowerCase().includes(q))
+    .filter(i => filtroHist === 'todas' || (filtroHist === 'concluidas' ? i.concluida : (i.proxima && !i.concluida)))
+    .sort((a, b) => (b.criado || 0) - (a.criado || 0));
+  if (!lista.length) { box.replaceChildren(h('div', { class: 'vazio' }, q ? 'Nada encontrado.' : 'Nenhuma ligação neste filtro.')); return; }
+  box.replaceChildren(...lista.map(it => {
+    const aberto = abertos.has(it.id);
+    const n = contagem[chave(it)];
+    return h('article', { class: 'card' },
+      h('div', { class: 'row', style: 'cursor:pointer', onclick: () => { aberto ? abertos.delete(it.id) : abertos.add(it.id); renderHist(); } },
+        h('div', {}, h('strong', {}, titulo(it)), h('div', { class: 'mut' }, [contato(it), it.telefone].filter(Boolean).join(' · '))),
+        h('div', { style: 'text-align:right' }, h('span', { class: 'tag' }, it.status || '-'),
+          h('div', { class: 'mut' }, fmt(it.criado) + (n > 1 ? ' · ' + n + ' ligações' : '')))),
+      aberto && h('div', {},
+        h('p', { class: 'res' }, it.resumo || '(sem resumo)'),
+        it.proxima && h('div', { class: 'mut', style: 'margin-top:8px' }, (it.concluida ? 'Retorno feito: ' : 'Próxima: ') + fmt(it.proxima)),
+        it.concluida && h('div', { class: 'mut' }, 'Registro concluído, mantido no histórico.'),
+        it.telefone && h('a', { class: 'tel', href: telHref(it.telefone) }, it.telefone),
+        h('div', { class: 'btns' },
+          btn('Editar', () => carregar(it, 'editar')),
+          btn('Nova ligação', () => carregar(it, 'nova'), 'pri'),
+          !it.concluida && btn('Excluir', () => dlgExcluir(it), 'bad')))
+    );
+  }));
+}
+$('busca').addEventListener('input', renderHist);
+
+/* ---------- aba Google ---------- */
+function renderGoogle() {
+  const https = gcHttps(), conectado = gcConectado();
+  $('g-cid').hidden = !!GOOGLE_CLIENT_ID || !https;
+  $('g-auto-l').hidden = !https;
+  $('g-info').textContent = !https
+    ? 'Aberto como arquivo, o app guarda os dados só neste aparelho e não entra no Google. Para sincronizar e usar a Google Agenda com login, o app precisa estar publicado em um endereço https. Enquanto isso, os botões "+ Google Agenda" abrem o evento pronto na conta que estiver aberta no navegador.'
+    : conectado ? 'Conectado. Seus dados são sincronizados com o seu Google Drive' + (GC.agenda ? ' e seus compromissos aparecem abaixo.' : '. A Google Agenda não foi autorizada.')
+    : 'Entre com sua conta Google para sincronizar seus dados entre celular e computador (Google Drive) e usar a Google Agenda.';
+  const nos = [];
+  if (https && !conectado) nos.push(btn('Entrar com Google', gcEntrar, 'pri'));
+  if (conectado) nos.push(btn('Atualizar', () => { gcListar(); driveSync(); }), btn('Sair', gcSair));
+  nos.push(h('a', { class: 'btn', href: 'https://calendar.google.com/calendar/u/0/r/agenda', target: '_blank', rel: 'noopener' }, 'Abrir Google Agenda'));
+  $('g-btns').replaceChildren(...nos);
+
+  const ev = $('g-eventos');
+  if (!gcAgenda()) ev.replaceChildren(h('div', { class: 'vazio' }, 'Conecte sua conta Google para ver os compromissos.'));
+  else if (!GC.eventos.length) ev.replaceChildren(h('div', { class: 'vazio' }, 'Nenhum compromisso nos próximos 14 dias.'));
+  else ev.replaceChildren(...GC.eventos.map(e => {
+    const dt = e.start && e.start.dateTime;
+    const quando = dt ? fmt(new Date(dt).getTime()) : (e.start && e.start.date ? new Date(e.start.date + 'T00:00:00').toLocaleDateString('pt-BR') + ' (dia todo)' : '');
+    return h('article', { class: 'card' },
+      h('div', { class: 'row' }, h('strong', {}, e.summary || '(sem título)'), h('span', { class: 'tag' }, quando)),
+      e.htmlLink && e.htmlLink.startsWith('https://') && h('a', { class: 'tel', href: e.htmlLink, target: '_blank', rel: 'noopener' }, 'Abrir no Google'));
+  }));
+
+  const box = $('lista-google');
+  const pend = items.filter(i => i.proxima && !i.concluida).sort((a, b) => a.proxima - b.proxima);
+  if (!pend.length) { box.replaceChildren(h('div', { class: 'vazio' }, 'Nenhuma ligação agendada.')); return; }
+  box.replaceChildren(...pend.map(it => h('article', { class: 'card' },
+    h('div', { class: 'row' }, h('strong', {}, titulo(it)), h('span', { class: 'tag' }, fmt(it.proxima))),
+    h('div', { class: 'mut' }, sub(it)),
+    h('div', { class: 'btns' },
+      gcAgenda()
+        ? (it.gcalId ? h('span', { class: 'tag' }, 'No Google Agenda') : btn('Enviar ao Google Agenda', () => gcSincronizar(it), 'pri'))
+        : linkGoogle(it, 'btn pri')))));
+}
+function atualizarBadge() {
+  const n = items.filter(i => i.proxima && !i.concluida && i.proxima <= Date.now()).length;
+  $('badge').textContent = n; $('badge').hidden = n === 0;
+}
+function render() { renderAgenda(); renderHist(); renderGoogle(); atualizarBadge(); }
+
+/* ---------- alertas ---------- */
+function bip() {
+  try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {}
+  try {
+    if (!audioCtx) return;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = 880; g.gain.value = 0.15;
+    o.start(); o.stop(audioCtx.currentTime + 0.5);
+  } catch (e) {}
+}
+addEventListener('pointerdown', () => {
+  try { const C = window.AudioContext || window.webkitAudioContext; audioCtx = audioCtx || new C(); audioCtx.resume(); } catch (e) {}
+}, { once: true });
+
+function mostrarFila() {
+  const agora = Date.now();
+  const devidos = [...fila].map(id => items.find(i => i.id === id)).filter(i => i && !i.concluida && i.proxima && i.proxima <= agora);
+  fila.clear(); devidos.forEach(i => fila.add(i.id));
+  if (!devidos.length) { $('dlg').dataset.fixo = ''; fecharDlg(); return; }
+  $('dlg').dataset.fixo = '1';
+  abrirDlg(
+    h('h3', { style: 'color:var(--bad)' }, devidos.length > 1 ? 'Hora de ligar! (' + devidos.length + ')' : 'Hora de ligar!'),
+    devidos.map(it => h('div', { class: 'item' },
+      h('strong', {}, titulo(it)), h('div', { class: 'mut' }, sub(it)),
+      it.telefone && h('a', { class: 'tel', href: telHref(it.telefone) }, it.telefone),
+      it.resumo && h('p', { class: 'res' }, it.resumo),
+      h('div', { class: 'btns' },
+        btn('Registrar', () => { fila.delete(it.id); $('dlg').dataset.fixo = ''; fecharDlg(); carregar(it, 'retorno'); mostrarFila(); }, 'pri'),
+        btn('Adiar 10 min', () => { fila.delete(it.id); salvarItem({ ...it, proxima: Date.now() + 600000, alertado: false }); mostrarFila(); })))),
+    h('div', { class: 'btns' }, btn('Fechar', () => { fila.clear(); $('dlg').dataset.fixo = ''; fecharDlg(); }))
+  );
+}
+function checarAlertas() {
+  const agora = Date.now();
+  let novo = false;
+  for (const it of [...items]) {
+    if (it.proxima && !it.concluida && !it.alertado && it.proxima <= agora) {
+      salvarItem({ ...it, alertado: true });
+      fila.add(it.id); novo = true;
+    }
+  }
+  if (novo) { bip(); mostrarFila(); }
+  atualizarBadge();
+}
+setInterval(() => { checarAlertas(); renderAgenda(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checarAlertas(); });
+
+/* ---------- início ---------- */
+dados = lerLocal(); refazer();
+iniciarGoogle();
+render();
+atualizarSyncUI();
+checarAlertas();
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { atualizarSyncUI(); if (gcDrive()) driveSync(); } });
+setInterval(atualizarSyncUI, 15000);
+setInterval(() => { if (gcDrive() && !document.hidden) driveSync(); }, 120000);
+</script>
+</body>
+</html>
